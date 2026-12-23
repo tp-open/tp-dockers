@@ -1,0 +1,43 @@
+name: Build & Push ClickHouse UDF Image
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'clickhouse-udf/**'
+
+jobs:
+  build-clickhouse-udf:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v3
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: ./clickhouse-udf
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ${{ secrets.DOCKER_USERNAME }}/clickhouse-udf:0.0.1
+            ${{ secrets.DOCKER_USERNAME }}/clickhouse-udf:latest
+
+      - name: Upload README to Docker Hub
+        uses: peter-evans/dockerhub-description@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+          repository: ${{ secrets.DOCKER_USERNAME }}/clickhouse-udf
+          readme-filepath: ./clickhouse-udf/README.md
+          short-description: Init container image that installs the SigNoz histogramQuantile UDF into ClickHouse.
