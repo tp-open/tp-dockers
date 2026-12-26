@@ -15,7 +15,7 @@ ADD --unpack=true --checksum=sha256:e5605ebffa82a450ebbcdf6cf19dad546e1e40d52dbf
 # Selects the stage for the target platform; the other one is not built
 FROM udf-${TARGETARCH} AS udf
 
-FROM alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 LABEL org.opencontainers.image.title="clickhouse-udf" \
       org.opencontainers.image.description="Init container image that installs the SigNoz histogramQuantile UDF into ClickHouse" \
       org.opencontainers.image.source="https://github.com/tp-open/tp-dockers"
