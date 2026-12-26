@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM apache/airflow:slim-3.3.2-python3.14@sha256:35528ff18927be9840aff403a1ec445a742ec3fbd9bca04b7a77379d2c782491
+FROM apache/airflow:slim-3.4.1-python3.14@sha256:bdc8874486b6ebae6c94880511050f095101c0bc9d726796d2b1bd43666b48a0
 LABEL org.opencontainers.image.title="airflow" \
       org.opencontainers.image.description="Apache Airflow with extra providers and Telegram alerts" \
       org.opencontainers.image.source="https://github.com/tp-open/tp-dockers"

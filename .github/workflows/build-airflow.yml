@@ -34,7 +34,7 @@ jobs:
         run: |
           docker run --rm --entrypoint bash airflow:test -ec '
             pip check
-            airflow version | grep -x 3.3.2
+            airflow version | grep -x 3.4.1
             python -c "import alerts.telegram"
           '
 
@@ -53,7 +53,7 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           tags: |
-            ${{ secrets.DOCKER_USERNAME }}/airflow:3.3.2
+            ${{ secrets.DOCKER_USERNAME }}/airflow:3.4.1
             ${{ secrets.DOCKER_USERNAME }}/airflow:latest
 
       - name: Upload README to Docker Hub
