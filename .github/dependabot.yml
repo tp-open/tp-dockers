@@ -1,0 +1,28 @@
+version: 2
+updates:
+  # Base image tags and digests
+  - package-ecosystem: docker
+    directories:
+      - /airflow
+      - /clickhouse-udf
+      - /kafka-connect
+      - /spark
+    schedule:
+      interval: weekly
+    ignore:
+      # Spark's minor version must match the Iceberg runtime in spark/pom.xml
+      - dependency-name: apache/spark
+        update-types: [version-update:semver-major, version-update:semver-minor]
+
+  - package-ecosystem: maven
+    directory: /spark
+    schedule:
+      interval: weekly
+    ignore:
+      # Must match the Hadoop version bundled with Spark
+      - dependency-name: org.apache.hadoop:hadoop-aws
+
+  - package-ecosystem: pip
+    directory: /airflow
+    schedule:
+      interval: weekly

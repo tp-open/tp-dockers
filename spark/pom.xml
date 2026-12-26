@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Jars added to /opt/spark/jars. Nothing is compiled: the Dockerfile copies the runtime dependencies. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>io.github.tp-open</groupId>
+  <artifactId>spark-jars</artifactId>
+  <version>1</version>
+  <packaging>pom</packaging>
+
+  <dependencies>
+    <dependency>
+      <groupId>org.apache.iceberg</groupId>
+      <artifactId>iceberg-spark-runtime-4.1_2.13</artifactId>
+      <version>1.12.0</version>
+    </dependency>
+    <!-- Must match the hadoop-client version bundled with Spark. Brings the matching AWS SDK. -->
+    <dependency>
+      <groupId>org.apache.hadoop</groupId>
+      <artifactId>hadoop-aws</artifactId>
+      <version>3.4.2</version>
+    </dependency>
+    <!-- MariaDB source -->
+    <dependency>
+      <groupId>org.mariadb.jdbc</groupId>
+      <artifactId>mariadb-java-client</artifactId>
+      <version>3.5.11</version>
+    </dependency>
+    <!-- Iceberg JDBC catalog -->
+    <dependency>
+      <groupId>org.postgresql</groupId>
+      <artifactId>postgresql</artifactId>
+      <version>42.7.15</version>
+    </dependency>
+  </dependencies>
+</project>
