@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-FROM quay.io/strimzi/kafka:1.3.1-kafka-4.3.2@sha256:bc23e15a057a5e26e19b10eaa5be4d727b2483a1fe63f9645dcbeca4116d1013
+FROM quay.io/strimzi/kafka:1.4.0-kafka-4.4.0@sha256:701c73e93a5f3b0036b1007332eaa7a333aa164be9e623297062f9b3fda010a0
 LABEL org.opencontainers.image.title="kafka-connect" \
       org.opencontainers.image.description="Strimzi Kafka Connect with the Debezium MariaDB source and Aiven S3 sink connectors" \
       org.opencontainers.image.source="https://github.com/tp-open/tp-dockers"
