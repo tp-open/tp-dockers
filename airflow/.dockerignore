@@ -1,0 +1,5 @@
+# Only these are used by the build
+*
+!requirements.txt
+!alerts
+**/__pycache__

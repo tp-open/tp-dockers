@@ -1,0 +1,3 @@
+# Only pom.xml is used by the build
+*
+!pom.xml
